@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navrl6"
+version = "1.0.0"
+description = "Six-robot reinforcement-learning navigation: static / dynamic / mixed obstacle scenarios, PPO actor-critic, metrics and tests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "LIU YONGFU", email = "358236839+liuyongfu45-oss@users.noreply.github.com" }]
+keywords = ["reinforcement-learning", "navigation", "multi-robot", "PPO", "obstacle avoidance"]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.0",
+    "matplotlib>=3.7",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+navrl6 = "navrl6.run:main"
+
+[tool.setuptools]
+packages = ["navrl6"]

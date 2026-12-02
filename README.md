@@ -9,6 +9,7 @@ full unit-test suite.
 
 > Course assignment — Multi-robot navigation with reinforcement learning.
 > Reference simulation videos are stored under [`videos/`](videos/).
+> Implementation locations and the change report: [`CHANGES.md`](CHANGES.md).
 
 ## Demo videos
 
@@ -55,7 +56,9 @@ NavRL6-MultiRobot-Navigation/
 │   ├── metrics.md
 │   └── figures/
 ├── videos/                     # Reference simulation videos
-├── requirements.txt
+├── pyproject.toml             # Installable package metadata (pip install .)
+├── requirements.txt            # Runtime / test dependencies
+├── CHANGES.md                  # Implementation & change report (file/code locations)
 ├── GITHUB_PUSH.md              # Steps to publish the repo on GitHub
 ├── .gitignore
 └── README.md
@@ -248,10 +251,21 @@ required for the policy to reach the goals consistently.
 
 ## 6. Installation
 
+Python 3.10+ (developed on Ubuntu 22.04 / Windows, CPU-friendly PyTorch). The
+repository is a standard installable package (`pyproject.toml`).
+
 ```bash
-# Python 3.10+ (developed on Ubuntu 22.04 / Windows, CPU-friendly PyTorch)
+# Option A: clone the repository, then install the package locally
+git clone https://github.com/liuyongfu45-oss/NavRL6-MultiRobot-Navigation.git
+cd NavRL6-MultiRobot-Navigation
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install .                    # installs the `navrl6` command and dependencies
+
+# Option B: install straight from GitHub
+pip install git+https://github.com/liuyongfu45-oss/NavRL6-MultiRobot-Navigation.git
+
+# Option C: without installing, only sync the dependencies
 pip install -r requirements.txt
 ```
 
