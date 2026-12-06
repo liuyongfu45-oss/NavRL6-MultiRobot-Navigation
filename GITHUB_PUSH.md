@@ -44,6 +44,6 @@ Use `--private` instead of `--public` if the repository should be restricted.
 
 - [x] Package source code: `navrl6/`
 - [x] Explanation: `README.md` (scenarios, reward table, metrics, NN + hyper-parameters)
-- [x] Tests: `tests/` (37 unit tests, run with `python -m pytest tests/ -v`)
+- [x] Tests: `tests/` (47 unit tests, run with `python -m pytest tests/ -v`)
 - [x] Metrics and figures: `results/`
-- [x] Reference videos: `videos/`
+- [x] Reference videos: `videos/` (three original + three v2)

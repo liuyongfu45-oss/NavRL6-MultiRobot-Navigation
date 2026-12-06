@@ -48,20 +48,32 @@ class MultiRobotNavEnv:
     def __init__(
         self,
         scenario: str = "mixed",
-        seed: int = 0,
+        seed: int | None = None,
         reward_cfg: RewardConfig | None = None,
     ) -> None:
-        if scenario not in scenarios.SCENARIOS:
+        if scenario not in scenarios.ALL_SCENARIOS:
             raise ValueError(f"Unknown scenario: {scenario!r}")
         self.scenario = scenario
+        # Base scenario behind a v2 alias (e.g. ``static_v2`` -> ``static``).
+        self.base_scenario = config.base_scenario(scenario)
+        self.variant = "v2" if config.is_v2(scenario) else "base"
+
+        # v2 variants use their fixed reference-video seed unless an explicit
+        # seed is passed; the first batch keeps seed 0 as the default.
+        if seed is None:
+            seed = config.V2_SEEDS[self.base_scenario] if self.variant == "v2" else 0
         self.seed = seed
+        # v2 reference videos run for 200 steps; the first batch uses 160.
+        self.horizon = (
+            config.MAX_STEPS_V2 if self.variant == "v2" else config.MAX_STEPS
+        )
         self.reward_cfg = reward_cfg or RewardConfig()
 
         self.rng = np.random.default_rng(seed)
         self.robots = scenarios.ROBOT_STARTS.copy()
         self.goals = scenarios.ROBOT_GOALS.copy()
         self.velocities = np.zeros((config.NUM_ROBOTS, ACT_DIM))
-        self.obstacles: list[Obstacle] = build_obstacles(scenario, seed)
+        self.obstacles: list[Obstacle] = build_obstacles(self.base_scenario, seed)
 
         self.reached = np.zeros(config.NUM_ROBOTS, dtype=bool)
         self.collided = np.zeros(config.NUM_ROBOTS, dtype=bool)
@@ -111,7 +123,7 @@ class MultiRobotNavEnv:
     def reset(self) -> np.ndarray:
         self.robots = scenarios.ROBOT_STARTS.copy()
         self.velocities = np.zeros((config.NUM_ROBOTS, ACT_DIM))
-        self.obstacles = build_obstacles(self.scenario, self.seed)
+        self.obstacles = build_obstacles(self.base_scenario, self.seed)
         self.reached = np.zeros(config.NUM_ROBOTS, dtype=bool)
         self.collided = np.zeros(config.NUM_ROBOTS, dtype=bool)
         self.step_count = 0
@@ -221,7 +233,7 @@ class MultiRobotNavEnv:
         self.last_info = {"robots": infos}
 
         dones = self.reached | self.collided
-        episode_done = bool(np.all(dones) or self.step_count >= config.MAX_STEPS)
+        episode_done = bool(np.all(dones) or self.step_count >= self.horizon)
         info = {
             "robots": infos,
             "episode_done": episode_done,
@@ -234,7 +246,7 @@ class MultiRobotNavEnv:
     # ------------------------------------------------------------------ #
     def _get_obs(self) -> np.ndarray:
         obs = np.zeros((config.NUM_ROBOTS, OBS_DIM))
-        time_left = 1.0 - self.step_count / config.MAX_STEPS
+        time_left = 1.0 - self.step_count / self.horizon
         for i in range(config.NUM_ROBOTS):
             goal_vec = self.goals[i] - self.robots[i]
             obs[i, 0:2] = goal_vec

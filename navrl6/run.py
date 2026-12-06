@@ -14,6 +14,10 @@ Record a reference video for one scenario::
 
     python -m navrl6.run record --scenario static --out videos/NavRL6_S1_Static.mp4
 
+Record the three second-batch (v2) reference videos::
+
+    python -m navrl6.run record-v2 --out videos
+
 Run the full evaluation pipeline (metrics + figures)::
 
     python -m navrl6.run all --episodes 20
@@ -31,7 +35,8 @@ from .agent import PPOAgent
 from .environment import MultiRobotNavEnv
 from .evaluation import ReactivePolicy, evaluate_scenario, rollout
 from .metrics import stats_to_csv, stats_to_markdown, summarize
-from .scenarios import SCENARIOS
+from .record_v2 import record_all_v2
+from .scenarios import ALL_SCENARIOS, SCENARIOS
 from .trainer import train
 from .visualization import (
     plot_scenario_comparison,
@@ -99,6 +104,12 @@ def cmd_record(args: argparse.Namespace) -> None:
     print(f"Video saved to {args.out}")
 
 
+def cmd_record_v2(args: argparse.Namespace) -> None:
+    written = record_all_v2(out_dir=args.out)
+    for path in written:
+        print(f"Video saved to {path}")
+
+
 def cmd_all(args: argparse.Namespace) -> None:
     cmd_evaluate(args)
     # Short smoke training to produce a learning curve (CPU friendly).
@@ -126,11 +137,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.set_defaults(func=cmd_evaluate)
 
     p_rec = sub.add_parser("record", help="record a navigation video")
-    p_rec.add_argument("--scenario", choices=SCENARIOS, default="static")
-    p_rec.add_argument("--seed", type=int, default=0)
+    p_rec.add_argument("--scenario", choices=ALL_SCENARIOS, default="static")
+    p_rec.add_argument("--seed", type=int, default=None)
     p_rec.add_argument("--agent", default=None)
     p_rec.add_argument("--out", default="videos/NavRL6.mp4")
     p_rec.set_defaults(func=cmd_record)
+
+    p_rec_v2 = sub.add_parser(
+        "record-v2", help="record the three second-batch (v2) reference videos"
+    )
+    p_rec_v2.add_argument("--out", default="videos",
+                          help="output directory for the three v2 MP4 files")
+    p_rec_v2.set_defaults(func=cmd_record_v2)
 
     p_all = sub.add_parser("all", help="evaluate + smoke training + figures")
     p_all.add_argument("--episodes", type=int, default=20)

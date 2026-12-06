@@ -93,6 +93,7 @@ def build_obstacles(scenario: str, seed: int = 0) -> list[Obstacle]:
     -------
     list[Obstacle]
     """
+    scenario = config.base_scenario(scenario)
     if scenario not in ("static", "dynamic", "mixed"):
         raise ValueError(f"Unknown scenario: {scenario!r}")
 

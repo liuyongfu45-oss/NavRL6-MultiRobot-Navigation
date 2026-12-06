@@ -42,3 +42,10 @@ ROBOT_GOALS: np.ndarray = np.array(
 )
 
 SCENARIOS = ("static", "dynamic", "mixed")
+
+# Second reference-video batch: ``<base>_v2`` aliases.  They reuse the same
+# fixed start / goal pairs; the seed and episode horizon are resolved by the
+# environment from ``config.V2_SEEDS`` and ``config.MAX_STEPS_V2``.
+SCENARIOS_V2 = ("static_v2", "dynamic_v2", "mixed_v2")
+
+ALL_SCENARIOS = SCENARIOS + SCENARIOS_V2

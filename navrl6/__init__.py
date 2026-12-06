@@ -19,8 +19,9 @@ from .agent import PPOAgent
 from .environment import ACT_DIM, OBS_DIM, MultiRobotNavEnv
 from .evaluation import ReactivePolicy, evaluate_scenario, rollout
 from .metrics import RobotEpisode, ScenarioStats, summarize
+from .record_v2 import record_all_v2
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "config",
@@ -35,5 +36,6 @@ __all__ = [
     "RobotEpisode",
     "ScenarioStats",
     "summarize",
+    "record_all_v2",
     "__version__",
 ]

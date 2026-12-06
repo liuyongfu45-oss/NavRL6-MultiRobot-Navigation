@@ -18,7 +18,8 @@ from typing import Tuple
 # --------------------------------------------------------------------------- #
 WORLD_SIZE: float = 18.0          # half-length of the square arena (m)
 DT: float = 0.10                  # simulation step (s)
-MAX_STEPS: int = 160              # episode horizon (steps)
+MAX_STEPS: int = 160              # episode horizon (steps), first video batch
+MAX_STEPS_V2: int = 200           # episode horizon (steps), second video batch (v2)
 
 # --------------------------------------------------------------------------- #
 # Robots
@@ -56,6 +57,45 @@ SCENARIO_TITLES: dict = {
     "dynamic": "NavRL6 | Multi-Robot 15 Dynamic Obstacles",
     "mixed": "NavRL6 | Multi-Robot Mixed Dynamic & Static Obstacles",
 }
+
+# --------------------------------------------------------------------------- #
+# Second reference-video batch (v2): same arenas / start-goal pairs as the
+# first batch, but a fixed per-scenario seed and a 200-step horizon.  The v2
+# aliases only change the seed and horizon; the physics, reward, network and
+# rendering are shared with the base scenarios.
+# --------------------------------------------------------------------------- #
+V2_SCENARIOS: tuple[str, ...] = ("static_v2", "dynamic_v2", "mixed_v2")
+
+V2_BASE_SCENARIO: dict[str, str] = {
+    "static_v2": "static",
+    "dynamic_v2": "dynamic",
+    "mixed_v2": "mixed",
+}
+
+# Fixed seed recovered from the first frame of each v2 reference video
+# (obstacle layout matched against the seeded generator; see CHANGES.md).
+V2_SEEDS: dict[str, int] = {
+    "static": 15,
+    "dynamic": 31,
+    "mixed": 20,
+}
+
+# Output file name of each v2 reference video under ``videos/``.
+V2_VIDEO_FILES: dict[str, str] = {
+    "static_v2": "NavRL6_S1_Static_v2.mp4",
+    "dynamic_v2": "NavRL6_S2_Dynamic_v2.mp4",
+    "mixed_v2": "NavRL6_S3_Mixed_v2.mp4",
+}
+
+
+def base_scenario(scenario: str) -> str:
+    """Return the base scenario name, stripping the ``_v2`` variant suffix."""
+    return V2_BASE_SCENARIO.get(scenario, scenario)
+
+
+def is_v2(scenario: str) -> bool:
+    """Return ``True`` if ``scenario`` is a v2 reference-video variant."""
+    return scenario in V2_BASE_SCENARIO
 
 
 # --------------------------------------------------------------------------- #

@@ -56,7 +56,7 @@ def render_frame(env: MultiRobotNavEnv, ax: plt.Axes, title: str | None = None) 
                    edgecolor="white", zorder=5)
 
     if title is None:
-        title = (f"{config.SCENARIO_TITLES[env.scenario]} | step {env.step_count} | "
+        title = (f"{config.SCENARIO_TITLES[env.base_scenario]} | step {env.step_count} | "
                  f"Time {env.step_count * config.DT:.2f}s | "
                  f"reached {env.reached.sum()}/{config.NUM_ROBOTS}")
     ax.set_title(title, fontsize=11)
@@ -78,7 +78,7 @@ def render_frame(env: MultiRobotNavEnv, ax: plt.Axes, title: str | None = None) 
 def plot_trajectories(env: MultiRobotNavEnv, scenario: str, out_path: str | Path) -> None:
     """Save the final trajectory plot of a finished episode."""
     fig, ax = plt.subplots(figsize=(7, 7))
-    render_frame(env, ax, title=config.SCENARIO_TITLES[scenario])
+    render_frame(env, ax, title=config.SCENARIO_TITLES[config.base_scenario(scenario)])
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)

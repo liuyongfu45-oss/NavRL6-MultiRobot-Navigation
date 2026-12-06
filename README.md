@@ -13,17 +13,23 @@ full unit-test suite.
 
 ## Demo videos
 
-**Static scenario** — 15 fixed obstacles
+Six reference videos are stored under [`videos/`](videos/). The **first row**
+is the original batch (160-step episodes, seed 0); the **second row** is the
+second batch of three additional videos (`*_v2.mp4`, 200-step episodes, fixed
+per-scenario seeds). Both batches share the same arena, robot start / goal
+pairs, obstacle classes and rendering style.
 
-https://github.com/user-attachments/assets/f9082d1d-546f-473b-a5e4-33b43359172a
+### First batch — original scenarios
 
-**Dynamic scenario** — 15 moving obstacles
+| Static | Dynamic | Mixed |
+|---|---|---|
+| **Static** — 15 fixed obstacles<br><br>https://github.com/user-attachments/assets/f9082d1d-546f-473b-a5e4-33b43359172a<br>[`videos/NavRL6_S1_Static.mp4`](videos/NavRL6_S1_Static.mp4) | **Dynamic** — 15 moving obstacles<br><br>https://github.com/user-attachments/assets/a992317e-3ffa-4bde-ae5e-4cc3f2aca1ec<br>[`videos/NavRL6_S2_Dynamic.mp4`](videos/NavRL6_S2_Dynamic.mp4) | **Mixed** — 8 static + 7 dynamic obstacles<br><br>https://github.com/user-attachments/assets/faac5f00-c49a-4cce-9a58-716987b212e2<br>[`videos/NavRL6_S3_Mixed.mp4`](videos/NavRL6_S3_Mixed.mp4) |
 
-https://github.com/user-attachments/assets/a992317e-3ffa-4bde-ae5e-4cc3f2aca1ec
+### Second batch — additional v2 scenarios
 
-**Mixed scenario** — 8 static + 7 dynamic obstacles
-
-https://github.com/user-attachments/assets/faac5f00-c49a-4cce-9a58-716987b212e2
+| Static v2 | Dynamic v2 | Mixed v2 |
+|---|---|---|
+| **Static v2** — 15 fixed obstacles, seed 15, 200 steps<br>[`videos/NavRL6_S1_Static_v2.mp4`](videos/NavRL6_S1_Static_v2.mp4) | **Dynamic v2** — 15 moving obstacles, seed 31, 200 steps<br>[`videos/NavRL6_S2_Dynamic_v2.mp4`](videos/NavRL6_S2_Dynamic_v2.mp4) | **Mixed v2** — 8 static + 7 dynamic, seed 20, 200 steps<br>[`videos/NavRL6_S3_Mixed_v2.mp4`](videos/NavRL6_S3_Mixed_v2.mp4) |
 
 ---
 
@@ -44,13 +50,15 @@ NavRL6-MultiRobot-Navigation/
 │   ├── evaluation.py           # Rollout runner + potential-field baseline
 │   ├── metrics.py              # Success / collision / SPL / clearance metrics
 │   ├── visualization.py        # Arena rendering, charts, MP4 recording
-│   └── run.py                  # CLI: train / evaluate / record / all
+│   ├── record_v2.py           # Reproduce the three second-batch (v2) videos
+│   └── run.py                  # CLI: train / evaluate / record / record-v2 / all
 ├── tests/                      # pytest unit tests
 │   ├── test_environment.py
 │   ├── test_reward.py
 │   ├── test_metrics.py
 │   ├── test_networks.py
-│   └── test_agent.py
+│   ├── test_agent.py
+│   └── test_v2_scenarios.py
 ├── results/                    # Generated metrics and figures
 │   ├── metrics.csv
 │   ├── metrics.md
@@ -69,14 +77,30 @@ NavRL6-MultiRobot-Navigation/
 ## 2. Scenarios (assignment point 1)
 
 All scenarios share the same 2-D square arena, `[-18, 18] m`, the same six
-robot start positions and goal stars, a time step `dt = 0.10 s`, and an episode
-horizon of 160 steps.
+robot start positions and goal stars, a time step `dt = 0.10 s`. The original
+batch uses an episode horizon of 160 steps (seed 0); the additional v2 batch
+uses a 200-step horizon with a fixed per-scenario seed.
+
+### Original batch (160 steps, seed 0)
 
 | Scenario | Robots | Static obstacles | Dynamic obstacles | Reference video |
 |---|---:|---:|---:|---|
 | **Static** (`static`) | 6 | 15 | 0 | [`videos/NavRL6_S1_Static.mp4`](videos/NavRL6_S1_Static.mp4) |
 | **Dynamic** (`dynamic`) | 6 | 0 | 15 | [`videos/NavRL6_S2_Dynamic.mp4`](videos/NavRL6_S2_Dynamic.mp4) |
 | **Mixed** (`mixed`) | 6 | 8 | 7 | [`videos/NavRL6_S3_Mixed.mp4`](videos/NavRL6_S3_Mixed.mp4) |
+
+### Additional v2 batch (200 steps, fixed seeds)
+
+| Scenario alias | Base scenario | Seed | Static | Dynamic | Reference video |
+|---|---|---:|---:|---:|---|
+| **Static v2** (`static_v2`) | `static` | 15 | 15 | 0 | [`videos/NavRL6_S1_Static_v2.mp4`](videos/NavRL6_S1_Static_v2.mp4) |
+| **Dynamic v2** (`dynamic_v2`) | `dynamic` | 31 | 0 | 15 | [`videos/NavRL6_S2_Dynamic_v2.mp4`](videos/NavRL6_S2_Dynamic_v2.mp4) |
+| **Mixed v2** (`mixed_v2`) | `mixed` | 20 | 8 | 7 | [`videos/NavRL6_S3_Mixed_v2.mp4`](videos/NavRL6_S3_Mixed_v2.mp4) |
+
+The v2 aliases reuse the base arena, start/goal pairs, obstacle classes,
+reward, network and renderer; only the seed and episode horizon differ. The
+seeds were recovered by matching the obstacle layout in each v2 video's first
+frame against the seeded obstacle generator (see `CHANGES.md`).
 
 * **Static obstacles** — fixed grey disks (radius 0.70–1.20 m).
 * **Dynamic obstacles** — orange disks (radius 0.55–0.95 m) that move at a
@@ -284,6 +308,9 @@ python -m navrl6.run train --scenario mixed --episodes 200
 # Record a navigation video (MP4, ffmpeg backend)
 python -m navrl6.run record --scenario static --out videos/demo_static.mp4
 
+# Record all three second-batch (v2) reference videos into videos/
+python -m navrl6.run record-v2 --out videos
+
 # Full pipeline: evaluate + smoke training + all figures
 python -m navrl6.run all
 ```
@@ -313,6 +340,7 @@ network and PPO agent:
 | `tests/test_metrics.py` | Path length, SPL, aggregation, Markdown / CSV export |
 | `tests/test_networks.py` | Forward / evaluate shapes, back-propagation, tanh bounds, model construction |
 | `tests/test_agent.py` | Action shape and speed, PPO update step, checkpoint save/load round-trip |
+| `tests/test_v2_scenarios.py` | v2 alias → base scenario mapping, obstacle counts, 200-step horizon, fixed seeds, reproducible layout, video file list |
 
 Run:
 
@@ -324,11 +352,70 @@ python -m pytest tests/ -v
 
 ## 9. Reproducibility
 
-* Every scenario is built from a seeded NumPy generator (`seed=0` by default);
-  obstacle layouts are reproducible.
+* Every scenario is built from a seeded NumPy generator; obstacle layouts are
+  reproducible. The original batch defaults to seed 0; the v2 batch uses the
+  fixed seeds `static=15`, `dynamic=31`, `mixed=20`
+  ([`navrl6/config.py`](navrl6/config.py), `V2_SEEDS`).
 * Robot start and goal positions are fixed in
   [`navrl6/scenarios.py`](navrl6/scenarios.py).
-* Reference videos in [`videos/`](videos/) show the three target scenarios.
+* Reference videos in [`videos/`](videos/) show the three original scenarios
+  and the three additional v2 scenarios.
+
+---
+
+## 10. Code change report (summary)
+
+> Full line-by-line report: [`CHANGES.md`](CHANGES.md). This summary answers
+> the course requirements: how to install the package, where the robot start
+> positions and goals are set, and where the static / dynamic obstacles are
+> defined.
+
+**Installable package.** The repository is a standard Python package
+(`pyproject.toml`, console script `navrl6`). Install with `pip install .`
+(local clone) or `pip install git+https://github.com/liuyongfu45-oss/NavRL6-MultiRobot-Navigation.git`;
+run `python -m navrl6.run --help` for the CLI, and `python -m pytest tests/ -v`
+for the test suite.
+
+**Robot initial positions** — set in
+[`navrl6/scenarios.py`](navrl6/scenarios.py):
+`ROBOT_STARTS` at **lines 20–30** (per-robot coordinates at lines 22–27);
+copied into the arena in `MultiRobotNavEnv.__init__`
+([`environment.py:73`](navrl6/environment.py)) and `reset()`
+([`environment.py:124`](navrl6/environment.py)).
+
+**Robot final goals** — set in
+[`navrl6/scenarios.py`](navrl6/scenarios.py):
+`ROBOT_GOALS` at **lines 32–42** (per-robot coordinates at lines 34–39);
+loaded in `environment.py:74`.
+
+**Static obstacles** — counts/radius in
+[`navrl6/config.py`](navrl6/config.py) (`NUM_OBSTACLES` line 36,
+`N_STATIC_MIXED` line 37, `STATIC_RADIUS` line 39); placed in
+[`navrl6/obstacles.py`](navrl6/obstacles.py) (`static` split lines 103–104,
+placement lines 126–127); selected for rendering in
+`environment.py:267–268` and drawn at `visualization.py:42–43`.
+
+**Dynamic obstacles** — count/radius/speed in `config.py:38, 40–41`; heading
+and velocity vector in `obstacles.py:121–123`, placement lines 128–129;
+wall-bouncing motion in `obstacles.py:48–59`; advanced each step in
+`environment.py:184–185`; selected for rendering in `environment.py:270–271`
+and drawn at `visualization.py:45–46`.
+
+**Second-batch (v2) videos added.** Three new reference videos
+(`videos/NavRL6_S1_Static_v2.mp4`, `NavRL6_S2_Dynamic_v2.mp4`,
+`NavRL6_S3_Mixed_v2.mp4`) were added alongside the original three. The
+supporting code is additive and does not change the original scenarios:
+
+* `config.py:67–98` — v2 scenario aliases, base-scenario mapping, fixed seeds
+  (`static=15`, `dynamic=31`, `mixed=20`), 200-step horizon and video file
+  names;
+* `scenarios.py:49–51` — `SCENARIOS_V2` and `ALL_SCENARIOS`;
+* `environment.py:57–69` — alias resolution, v2 seed/horizon defaults;
+* `record_v2.py:31–35, 38–72` — records all three v2 videos deterministically;
+* CLI: `python -m navrl6.run record-v2 --out videos`
+  (`run.py:103–106, 142–147`);
+* `tests/test_v2_scenarios.py` — 10 tests covering aliases, counts, horizon,
+  seeds and reproducible layouts.
 
 ---
 

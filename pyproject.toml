@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navrl6"
-version = "1.0.0"
-description = "Six-robot reinforcement-learning navigation: static / dynamic / mixed obstacle scenarios, PPO actor-critic, metrics and tests."
+version = "1.1.0"
+description = "Six-robot reinforcement-learning navigation: static / dynamic / mixed obstacle scenarios (original + v2 batches), PPO actor-critic, metrics, tests and reference videos."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
