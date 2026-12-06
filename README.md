@@ -23,13 +23,13 @@ pairs, obstacle classes and rendering style.
 
 | Static | Dynamic | Mixed |
 |---|---|---|
-| **Static** — 15 fixed obstacles<br><br>https://github.com/user-attachments/assets/f9082d1d-546f-473b-a5e4-33b43359172a<br>[`videos/NavRL6_S1_Static.mp4`](videos/NavRL6_S1_Static.mp4) | **Dynamic** — 15 moving obstacles<br><br>https://github.com/user-attachments/assets/a992317e-3ffa-4bde-ae5e-4cc3f2aca1ec<br>[`videos/NavRL6_S2_Dynamic.mp4`](videos/NavRL6_S2_Dynamic.mp4) | **Mixed** — 8 static + 7 dynamic obstacles<br><br>https://github.com/user-attachments/assets/faac5f00-c49a-4cce-9a58-716987b212e2<br>[`videos/NavRL6_S3_Mixed.mp4`](videos/NavRL6_S3_Mixed.mp4) |
+| **Static** — 15 fixed obstacles<br><video controls src="https://github.com/user-attachments/assets/f9082d1d-546f-473b-a5e4-33b43359172a"></video> | **Dynamic** — 15 moving obstacles<br><video controls src="https://github.com/user-attachments/assets/a992317e-3ffa-4bde-ae5e-4cc3f2aca1ec"></video> | **Mixed** — 8 static + 7 dynamic obstacles<br><video controls src="https://github.com/user-attachments/assets/faac5f00-c49a-4cce-9a58-716987b212e2"></video> |
 
 ### Second batch — additional v2 scenarios
 
 | Static v2 | Dynamic v2 | Mixed v2 |
 |---|---|---|
-| **Static v2** — 15 fixed obstacles, seed 15, 200 steps<br>[`videos/NavRL6_S1_Static_v2.mp4`](videos/NavRL6_S1_Static_v2.mp4) | **Dynamic v2** — 15 moving obstacles, seed 31, 200 steps<br>[`videos/NavRL6_S2_Dynamic_v2.mp4`](videos/NavRL6_S2_Dynamic_v2.mp4) | **Mixed v2** — 8 static + 7 dynamic, seed 20, 200 steps<br>[`videos/NavRL6_S3_Mixed_v2.mp4`](videos/NavRL6_S3_Mixed_v2.mp4) |
+| **Static v2** — 15 fixed obstacles, seed 15, 200 steps<br><video controls src="https://github.com/user-attachments/assets/c0651f05-0448-4c56-8366-b42bf8cd8e96"></video> | **Dynamic v2** — 15 moving obstacles, seed 31, 200 steps<br><video controls src="https://github.com/user-attachments/assets/aa8a7439-c1c9-4ffa-8efb-c69cc9455258"></video> | **Mixed v2** — 8 static + 7 dynamic, seed 20, 200 steps<br><video controls src="https://github.com/user-attachments/assets/361b8643-b019-42ea-a388-4132fa2a0fae"></video> |
 
 ---
 
