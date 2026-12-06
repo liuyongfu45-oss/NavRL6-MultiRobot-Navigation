@@ -244,10 +244,11 @@ network and evaluation pipeline are unchanged. The changes are:
 
 ### 7.6 CLI — `navrl6/run.py`
 
-* Imports `record_all_v2` (`run.py:34`) and `ALL_SCENARIOS` (`run.py:35`).
-* `cmd_record_v2` (`run.py:103–106`) calls the v2 recorder.
-* `record` accepts every alias (`run.py:135–140`); the `record-v2`
-  sub-command is defined at `run.py:142–147`.
+* Imports `record_all_v2` (`run.py:38`) and `ALL_SCENARIOS` (`run.py:39`).
+* `cmd_record_v2` (`run.py:107–110`) calls the v2 recorder.
+* `record` accepts every alias (`run.py:139–144`, scenario choices at
+  `run.py:140`); the `record-v2` sub-command is defined at
+  `run.py:146–151`.
 
 ### 7.7 Tests — `tests/test_v2_scenarios.py`
 

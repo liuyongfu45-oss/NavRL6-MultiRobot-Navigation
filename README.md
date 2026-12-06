@@ -410,10 +410,10 @@ supporting code is additive and does not change the original scenarios:
   (`static=15`, `dynamic=31`, `mixed=20`), 200-step horizon and video file
   names;
 * `scenarios.py:49–51` — `SCENARIOS_V2` and `ALL_SCENARIOS`;
-* `environment.py:57–69` — alias resolution, v2 seed/horizon defaults;
+* `environment.py:54–69` — alias validation, resolution, v2 seed/horizon defaults;
 * `record_v2.py:31–35, 38–72` — records all three v2 videos deterministically;
 * CLI: `python -m navrl6.run record-v2 --out videos`
-  (`run.py:103–106, 142–147`);
+  (`run.py:107–110, 146–151`);
 * `tests/test_v2_scenarios.py` — 10 tests covering aliases, counts, horizon,
   seeds and reproducible layouts.
 
